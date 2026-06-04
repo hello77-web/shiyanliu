@@ -1,0 +1,7 @@
+{
+  "input": "dist/index.js",
+  "output": "dist/studyflow.exe",
+  "target": "windows-x64-18.17.0",
+  "bundle": true,
+  "verbose": true
+}
