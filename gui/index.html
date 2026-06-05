@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>口算练习系统 - GUI版</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+    #app { background: white; border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 900px; width: 100%; padding: 30px; }
+    h1 { text-align: center; color: #667eea; margin-bottom: 25px; font-size: 28px; }
+    .control-panel { background: #f8f9fa; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    .control-row { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; flex-wrap: wrap; }
+    .control-row label { font-weight: bold; min-width: 80px; }
+    .control-row input, .control-row select { padding: 8px 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 14px; flex: 1; max-width: 200px; }
+    button { padding: 10px 20px; border: none; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    #generate-btn { background: #667eea; color: white; width: 100%; padding: 12px; font-size: 16px; }
+    #prev-btn { background: #6c757d; color: white; }
+    #next-btn { background: #007bff; color: white; }
+    #finish-btn { background: #28a745; color: white; }
+    #reset-btn { background: #dc3545; color: white; }
+    #stats-panel { background: #e9ecef; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    .stats-panel h3 { color: #667eea; margin-bottom: 15px; }
+    .progress-bar { width: 100%; height: 20px; background: #ddd; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); transition: width 0.3s; }
+    .stat-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #dee2e6; }
+    #question-panel { background: white; border: 2px solid #667eea; border-radius: 10px; padding: 30px; margin-bottom: 20px; }
+    .question-number { color: #6c757d; font-size: 14px; margin-bottom: 20px; text-align: center; }
+    .question-content { font-size: 48px; font-weight: bold; color: #333; margin: 30px 0; display: flex; justify-content: center; align-items: center; gap: 20px; }
+    .operand { color: #667eea; }
+    .operator { color: #764ba2; }
+    .equals { color: #6c757d; }
+    .answer-input { font-size: 48px; width: 150px; text-align: center; border: 3px solid #667eea; border-radius: 10px; padding: 10px; }
+    .question-nav { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+    .grid-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .grid-btn { width: 40px; height: 40px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .grid-btn.current { background: #764ba2; color: white; border-color: #764ba2; }
+    .grid-btn.answered { background: #28a745; color: white; border-color: #28a745; }
+    .result-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .result-table th, .result-table td { padding: 10px; text-align: center; border: 1px solid #dee2e6; }
+    .result-table th { background: #667eea; color: white; }
+    .correct-row { background: #d4edda; }
+    .wrong-row { background: #f8d7da; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>🧮 口算练习系统</h1>
+    <div class="control-panel">
+      <div class="control-row"><label>题目数量:</label><input type="number" id="question-count" value="10" min="1" max="100"></div>
+      <div class="control-row"><label>难度:</label><select id="difficulty"><option value="easy">简单 (1-10)</option><option value="medium" selected>中等 (10-50)</option><option value="hard">困难 (50-100)</option></select></div>
+      <div class="control-row"><label>运算类型:</label><select id="operation"><option value="addition" selected>加法</option><option value="subtraction">减法</option><option value="multiplication">乘法</option><option value="division">除法</option></select></div>
+      <button id="generate-btn">🎲 生成题目</button>
+    </div>
+    <div id="stats-panel"></div>
+    <div id="question-panel"></div>
+    <div style="text-align: center; margin-top: 20px;"><button id="reset-btn" style="display: none;">🔄 重新开始</button></div>
+  </div>
+  <script src="./renderer.js"></script>
+</body>
+</html>
